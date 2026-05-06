@@ -1,0 +1,237 @@
+:root {
+  --bg: #f1eadc;
+  --panel: rgba(255, 252, 245, 0.88);
+  --line: rgba(66, 52, 34, 0.18);
+  --text: #2d2218;
+  --muted: #6a5948;
+  --ok: #1d7c53;
+  --warn: #b04f2b;
+  --accent: #c86f39;
+  --accent-deep: #6d3a1d;
+  --shadow: 0 18px 40px rgba(84, 58, 29, 0.15);
+  --radius: 20px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: "Segoe UI", "PingFang SC", sans-serif;
+  color: var(--text);
+  background:
+    radial-gradient(circle at top left, rgba(244, 191, 129, 0.45), transparent 32%),
+    radial-gradient(circle at bottom right, rgba(195, 226, 213, 0.65), transparent 28%),
+    linear-gradient(145deg, #f7f2e8, #ebe0cd 45%, #e5d7c0);
+}
+
+.layout {
+  width: min(1180px, calc(100vw - 32px));
+  margin: 0 auto;
+  padding: 28px 0 36px;
+}
+
+.hero,
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(14px);
+}
+
+.hero {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  align-items: flex-end;
+  padding: 28px;
+  margin-bottom: 22px;
+}
+
+.eyebrow {
+  margin: 0 0 8px;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(32px, 4vw, 52px);
+  line-height: 1;
+}
+
+.subtitle {
+  margin: 14px 0 0;
+  max-width: 540px;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+.actions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+button {
+  appearance: none;
+  border: none;
+  border-radius: 999px;
+  padding: 12px 20px;
+  font-size: 15px;
+  font-weight: 700;
+  color: #fff;
+  background: linear-gradient(135deg, var(--accent), var(--accent-deep));
+  cursor: pointer;
+  transition: transform 140ms ease, box-shadow 140ms ease;
+  box-shadow: 0 12px 24px rgba(104, 53, 22, 0.22);
+}
+
+button:hover {
+  transform: translateY(-1px);
+}
+
+.live-toggle,
+.live-interval {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: rgba(255, 252, 245, 0.78);
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.live-toggle input,
+.live-interval select {
+  cursor: pointer;
+}
+
+.live-interval select {
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 4px 10px;
+  background: #fffaf1;
+  color: var(--text);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: minmax(320px, 380px) 1fr;
+  gap: 22px;
+  margin-bottom: 22px;
+}
+
+.panel {
+  padding: 22px;
+}
+
+.panel-title {
+  font-size: 18px;
+  font-weight: 800;
+  margin-bottom: 18px;
+}
+
+.status-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 10px 0;
+  border-bottom: 1px dashed var(--line);
+  color: var(--muted);
+}
+
+.status-row strong {
+  color: var(--text);
+  text-align: right;
+}
+
+.status-row strong.ok {
+  color: var(--ok);
+}
+
+.status-row strong.warn {
+  color: var(--warn);
+}
+
+.code-block {
+  margin: 18px 0 0;
+  min-height: 240px;
+  padding: 14px;
+  overflow: auto;
+  border-radius: 16px;
+  background: rgba(46, 34, 24, 0.95);
+  color: #f5ecdc;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.capture-shell {
+  min-height: 420px;
+  display: grid;
+  place-items: center;
+  border-radius: 20px;
+  background:
+    linear-gradient(135deg, rgba(53, 77, 63, 0.12), rgba(210, 116, 58, 0.12)),
+    repeating-linear-gradient(
+      45deg,
+      rgba(56, 46, 32, 0.04),
+      rgba(56, 46, 32, 0.04) 12px,
+      transparent 12px,
+      transparent 24px
+    );
+  border: 1px dashed var(--line);
+}
+
+.capture-status {
+  margin-bottom: 12px;
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+#capture-image {
+  width: 100%;
+  max-height: 520px;
+  object-fit: contain;
+  border-radius: 16px;
+}
+
+.log-list {
+  min-height: 240px;
+  max-height: 360px;
+  overflow: auto;
+  padding: 14px;
+  border-radius: 16px;
+  background: #231b14;
+  color: #ece0cf;
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 13px;
+  line-height: 1.55;
+  white-space: pre-wrap;
+}
+
+@media (max-width: 860px) {
+  .hero {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .grid {
+    grid-template-columns: 1fr;
+  }
+
+  .layout {
+    width: min(100vw - 20px, 1180px);
+    padding-top: 16px;
+  }
+}

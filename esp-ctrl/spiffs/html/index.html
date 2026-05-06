@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ESP Camera Control Board</title>
+  <link rel="stylesheet" href="/app.css">
+</head>
+<body>
+  <main class="layout">
+    <section class="hero">
+      <div>
+        <p class="eyebrow">ESP32-S3 Control Board</p>
+        <h1>摄像板控制台</h1>
+        <p class="subtitle">查看在线状态、抓拍图像和 UDP 运行日志。</p>
+      </div>
+      <div class="actions">
+        <button id="refresh-status" type="button">刷新状态</button>
+        <button id="refresh-capture" type="button">抓拍图像</button>
+        <label class="live-toggle">
+          <input id="live-capture-enabled" type="checkbox" checked>
+          <span>实时更新</span>
+        </label>
+        <label class="live-interval">
+          <span>间隔</span>
+          <select id="live-capture-interval">
+            <option value="100">1s</option>
+            <option value="200">2s</option>
+            <option value="300">3s</option>
+            <option value="500" selected>5s</option>
+          </select>
+        </label>
+      </div>
+    </section>
+
+    <section class="grid">
+      <article class="panel status-panel">
+        <div class="panel-title">摄像板状态</div>
+        <div class="status-row">
+          <span>在线状态</span>
+          <strong id="camera-online">未知</strong>
+        </div>
+        <div class="status-row">
+          <span>AP 接入设备数</span>
+          <strong id="station-count">0</strong>
+        </div>
+        <div class="status-row">
+          <span>摄像板 IP</span>
+          <strong id="camera-ip">192.168.4.2</strong>
+        </div>
+        <div class="status-row">
+          <span>最近错误</span>
+          <strong id="last-error">无</strong>
+        </div>
+        <pre id="status-json" class="code-block">等待状态数据...</pre>
+      </article>
+
+      <article class="panel capture-panel">
+        <div class="panel-title">图像预览</div>
+        <div id="capture-status" class="capture-status">等待首次图像...</div>
+        <div class="capture-shell">
+          <img id="capture-image" alt="摄像板抓拍结果">
+        </div>
+      </article>
+    </section>
+
+    <section class="panel log-panel">
+      <div class="panel-title">UDP 日志</div>
+      <div id="log-list" class="log-list">等待日志...</div>
+    </section>
+  </main>
+
+  <script src="/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,4 @@
+﻿interface:
+  display_name: "ESP-IDF 文档/代码理解"
+  short_description: "理解 ESP-IDF 源码、调用链与 API 典型用法"
+  default_prompt: "使用 $understand-esp-idf 分析某个 ESP-IDF 符号的实现、调用链和典型用法。"
